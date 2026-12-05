@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "gridnation-prod"
+  },
+  "targets": {
+    "gridnation-prod": {
+      "hosting": {
+        "site": ["gridnation"]
+      }
+    }
+  }
+}

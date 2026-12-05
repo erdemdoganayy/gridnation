@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["{{APPLE_TEAM_ID}}.com.doganaydeveloper.gridnation"],
+        "components": [
+          { "/": "/d/*", "comment": "bulmaca linki" },
+          { "/": "/i/*", "comment": "davet linki" }
+        ]
+      }
+    ]
+  }
+}

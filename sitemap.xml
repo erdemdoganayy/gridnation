@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://gridnation.web.app/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/"/><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/en/"/></url>
+  <url><loc>https://gridnation.web.app/en/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/en/"/><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/"/></url>
+  <url><loc>https://gridnation.web.app/gizlilik/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/gizlilik/"/><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/privacy/"/></url>
+  <url><loc>https://gridnation.web.app/privacy/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/privacy/"/><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/gizlilik/"/></url>
+  <url><loc>https://gridnation.web.app/kosullar/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/kosullar/"/><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/terms/"/></url>
+  <url><loc>https://gridnation.web.app/terms/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/terms/"/><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/kosullar/"/></url>
+  <url><loc>https://gridnation.web.app/destek/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/destek/"/><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/support/"/></url>
+  <url><loc>https://gridnation.web.app/support/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/support/"/><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/destek/"/></url>
+  <url><loc>https://gridnation.web.app/hesap-sil/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/hesap-sil/"/><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/delete-account/"/></url>
+  <url><loc>https://gridnation.web.app/delete-account/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridnation.web.app/delete-account/"/><xhtml:link rel="alternate" hreflang="tr" href="https://gridnation.web.app/hesap-sil/"/></url>
+</urlset>

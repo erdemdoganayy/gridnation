@@ -1,0 +1,42 @@
+# main dalına her push'ta siteyi Firebase Hosting'e (https://gridnation.web.app) yükler.
+# Gerekli GitHub secret: FIREBASE_SERVICE_ACCOUNT_GRIDNATION_PROD
+# (CEO kendi terminalinde `firebase init hosting:github` ile tanımlar; depoya anahtar konmaz.)
+name: Siteyi yayınla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosting-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret tanımlı mı?
+        id: check
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GRIDNATION_PROD }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT_GRIDNATION_PROD tanımlı değil; yayın atlandı."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Firebase Hosting'e yükle
+        if: steps.check.outputs.ok == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GRIDNATION_PROD }}
+          projectId: gridnation-prod
+          target: site
+          channelId: live

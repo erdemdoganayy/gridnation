@@ -1,0 +1,4 @@
+_onizleme/
+.firebase/
+*-debug.log
+.DS_Store
