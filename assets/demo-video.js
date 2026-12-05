@@ -22,8 +22,10 @@
 })();
 /* Tanitim videosu (sesli, otomatik oynatmaz): oynatilinca hero'daki sessiz oynanis videosu duraklar, ikisi ayni anda oynamaz. */
 (function () {
-  var t = document.getElementById("trailer-video");
   var v = document.getElementById("demo-video");
-  if (!t || !v) return;
-  t.addEventListener("play", function () { if (!v.paused) v.pause(); });
+  if (!v) return;
+  ["trailer-video", "trailer-video-v"].forEach(function (id) {
+    var t = document.getElementById(id);
+    if (t) t.addEventListener("play", function () { if (!v.paused) v.pause(); });
+  });
 })();
