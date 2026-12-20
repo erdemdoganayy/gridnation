@@ -14,12 +14,23 @@
     "cleanUrls": true,
     "rewrites": [
       {
+        "source": "/api/duelPreview",
+        "function": {
+          "functionId": "duelPreview",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "/d/**",
         "destination": "/d/index.html"
       },
       {
         "source": "/i/**",
         "destination": "/i/index.html"
+      },
+      {
+        "source": "/duel/**",
+        "destination": "/duel/index.html"
       }
     ],
     "headers": [
@@ -107,6 +118,15 @@
           {
             "key": "Content-Security-Policy",
             "value": "default-src 'none'; style-src 'unsafe-inline'"
+          }
+        ]
+      },
+      {
+        "source": "/duel/**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
           }
         ]
       }

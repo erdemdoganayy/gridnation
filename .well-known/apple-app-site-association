@@ -2,10 +2,22 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["{{APPLE_TEAM_ID}}.com.doganaydeveloper.gridnation"],
+        "appIDs": [
+          "57UX646XG6.com.doganaydeveloper.gridnation"
+        ],
         "components": [
-          { "/": "/d/*", "comment": "bulmaca linki" },
-          { "/": "/i/*", "comment": "davet linki" }
+          {
+            "/": "/d/*",
+            "comment": "bulmaca linki"
+          },
+          {
+            "/": "/i/*",
+            "comment": "davet linki"
+          },
+          {
+            "/": "/duel/*",
+            "comment": "düello daveti"
+          }
         ]
       }
     ]
