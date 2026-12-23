@@ -14,7 +14,7 @@
     var s = $("s");
     if (code && /iphone|ipad|ipod/i.test(navigator.userAgent)) {
       var o = document.createElement("a");
-      o.className = "btn"; o.href = "gridnation://duel/" + encodeURIComponent(code); o.textContent = T["duel.web.openapp"];
+      o.className = "btn cta2"; o.href = "gridnation://duel/" + encodeURIComponent(code); o.textContent = T["duel.web.openapp"];
       s.appendChild(o);
     }
     [[IOS, T["duel.web.ios"]], [AND, T["duel.web.android"]]].forEach(function (x, i) {
@@ -25,7 +25,7 @@
         return;
       }
       var a = document.createElement("a");
-      a.className = "btn"; a.href = x[0]; a.textContent = x[1];
+      a.className = "btn " + (s.querySelector(".cta2") ? "btn2" : "cta2"); a.href = x[0]; a.textContent = x[1];
       s.appendChild(a);
     });
   }

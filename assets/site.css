@@ -83,3 +83,5 @@ footer.site a{display:inline-flex;align-items:center;min-height:44px}
 
 .trailer-v{display:none}
 @media (max-width:600px){.trailer-h{display:none}.trailer-v{display:block;width:auto;max-width:100%;aspect-ratio:9/16;height:min(80svh,calc((100vw - 40px)*16/9));margin:0 auto}.trailer-v video{object-fit:contain}.vid-meta{max-width:300px}}
+.btn2{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.btn2:hover{background:var(--yellow);border-color:var(--yellow);color:#12151C}
