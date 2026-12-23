@@ -4,7 +4,7 @@
   var L = ["tr", "en", "de", "fr", "es", "it", "pt-BR", "ja", "ko"], b = String(navigator.language || "").replace(/_/g, "-").toLowerCase().split("-")[0], l = b === "pt" ? "pt-BR" : (L.indexOf(b) >= 0 ? b : "en"), T = S[l];
   var m = location.pathname.match(/\/duel\/([^\/?#]+)/);
   var code = m ? decodeURIComponent(m[1]).toUpperCase() : "";
-  var IOS = "https://apps.apple.com/";
+  var IOS = "https://apps.apple.com/app/id6846831626";
   /* Android uygulaması Play'de yayına çıkınca tek değişiklik: ANDROID_LIVE = true. */
   var ANDROID_LIVE = false;
   var AND = "https://play.google.com/store/apps/details?id=com.doganaydeveloper.gridnation";

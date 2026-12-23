@@ -19,7 +19,6 @@ Site adresi `https://gridnation.web.app`, Firebase Hosting sitesi `gridnation` (
 ## Yer tutucular (yayından önce değiştirilecek; tümünü bul: `grep -rn "{{" .`)
 | Yer tutucu | Nerede | Anlamı |
 |---|---|---|
-| `{{APP_STORE_URL}}` | ana sayfalar, `d/`, `i/` | App Store uygulama linki |
 | `{{PLAY_URL}}` | ana sayfalar, `d/`, `i/` | `https://play.google.com/store/apps/details?id=com.doganaydeveloper.gridnation` (`/i/` yönlendirmesi sonuna `&referrer=` ekler, bu yüzden `?id=` içermeli) |
 | `{{MIN_AGE}}` | gizlilik (Çocuklar) | Yaş sınırı (App Store yaş derecelendirmesine göre) |
 | `{{APPLE_TEAM_ID}}` | AASA | Apple Team ID |
@@ -46,21 +45,7 @@ CSP katıdır (`script-src 'self'`, satır içi stil/betik yok); yeni sayfa ekle
 - **Kullanım koşulları** (TR/EN): bu çalışmada yeni yazılmış kısa taslaktır; hukuk incelemesinden geçmeli. Özellikle uygulanacak hukuk (Türkiye), sorumluluk sınırı, haftalık ödül kuralları (mevcut hosting taslağından alındı) ve hesap kısıtlama maddeleri.
 - Hesap silme sayfası, uygulamanın gerçek davranışıyla (Profil > Hesabı sil) eşleşmeli; Play'in hesap silme URL'si bu sayfadır (`/hesap-sil/`).
 
-## Mağaza düğmeleri (şu an "Yakında")
-App Store ve Google Play düğmeleri mağaza linkleri belli olana kadar tıklanamaz `<span class="btn soon ..." data-store="appstore|play">` olarak duruyor (sayfalarda link yok). Linkler gelince bu betiği `web/` içinde çalıştır (kendi URL'lerini yaz); düğmeler gerçek `<a>` olur:
-```
-python3 - <<'PY'
-import re, glob
-URL = {"appstore": "https://apps.apple.com/...", "play": "https://play.google.com/store/apps/details?id=com.doganaydeveloper.gridnation"}
-SMALL = {"tr": {"appstore": "İndir", "play": "Edinin"}, "en": {"appstore": "Download on the", "play": "Get it on"}}
-for f in glob.glob("**/*.html", recursive=True):
-    t = open(f, encoding="utf-8").read(); lang = "en" if 'lang="en"' in t[:60] else "tr"
-    def rep(m):
-        k = m.group(2); cls = m.group(1).replace(" soon2", " cta2").replace("btn soon", "btn").strip()
-        inner = re.sub(r"<small>.*?</small>", "<small>%s</small>" % SMALL[lang][k], m.group(3))
-        return '<a class="%s" href="%s">%s</a>' % (cls, URL[k], inner)
-    t2 = re.sub(r'<span class="(btn soon[^"]*)" data-store="(\w+)" aria-disabled="true">(<span>.*?</span>)</span>', rep, t)
-    if t2 != t: open(f, "w", encoding="utf-8").write(t2)
-PY
-```
-Not: `d/` ve `i/` sayfalarında EN bölümü `lang="en"` öğesiyle başlar, sayfa dili TR olduğundan betik oradaki EN düğmeleri de TR "İndir/Edinin" yapar; bu iki sayfayı elle kontrol et. Ayrıca `{{PLAY_URL}}` `d/index.html` ve `i/index.html` içindeki `data-play` özniteliğinde kalır (Android yönlendirmesi). Değer `http` ile başlamıyorsa yönlendirme yapılmaz, yani yer tutucu kalsa bile bozuk link açılmaz.
+## Mağaza düğmeleri
+App Store yayında (https://apps.apple.com/app/id6846831626): ana sayfalar, `d/`, `i/` ve `assets/duel.js` (`IOS`) bu adresi kullanır. Google Play düğmeleri yayına kadar "Yakında" `<span class="btn soon ...">` olarak durur; yayınlanınca `<a>` yapılır ve `duel.js` içinde `ANDROID_LIVE = true` olur.
+
+Smart App Banner: ana sayfalarda sabit `<meta name="apple-itunes-app">`, `duel/`, `i/`, `d/` sayfalarında `assets/appbanner.js` (`app-argument` = sayfa URL'si; CSP satır içi betiğe izin vermez).
